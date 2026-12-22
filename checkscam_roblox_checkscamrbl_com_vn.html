@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checkscamrbl.com.VN - Hệ Thống Tra Cứu & Tố Cáo Lừa Đảo Roblox</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        bgDark: '#0b0f19',
+                        cardDark: '#111827',
+                        borderDark: '#1f2937',
+                        accentCyan: '#06b6d4',
+                        accentBlue: '#3b82f6',
+                        danger: '#ef4444',
+                        safe: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal { animation: modalIn 0.22s ease-out forwards; }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-toast { animation: toastIn 0.25s ease-out forwards; }
+
+        .hero-grid {
+            background-image: linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body id="top" class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- 1. HEADER CỐ ĐỊNH -->
+    <header class="sticky top-0 z-40 border-b border-gray-800/90 bg-[#0b0f19]/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Logo -->
+                <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <div class="text-lg font-black tracking-tight text-white">
+                            checkscamrbl<span class="text-cyan-400">.com.VN</span>
+                        </div>
+                        <div class="text-[10px] font-semibold tracking-wider uppercase text-gray-400 mt-0.5">
+                            CheckScam Roblox VN
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-gray-300">
+                    <a href="#search-section" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-gray-800/70 transition">Tra cứu</a>
+                    <a href="#scam-list" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-gray-800/70 transition">Danh sách Scam</a>
+                    <a href="#top-scammer" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-gray-800/70 transition">Top Scammer</a>
+                    <button type="button" onclick="exportData()" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-gray-800/70 transition">Xuất JSON</button>
+                    <label class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-gray-800/70 transition cursor-pointer">
+                        Nhập JSON
+                        <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)">
+                    </label>
+                </nav>
+
+                <!-- Nút Gửi Tố Cáo -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openReportModal()"
+                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-600/30 active:scale-95 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                        </svg>
+                        Gửi Tố Cáo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO / KHU VỰC TRA CỨU TRUNG TÂM -->
+    <section id="search-section" class="relative overflow-hidden border-b border-gray-800 hero-grid">
+        <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[90vw] max-w-5xl h-72 bg-gradient-to-r from-blue-600/20 via-cyan-500/20 to-red-500/15 blur-3xl rounded-full"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                checkscamrbl.com.VN — Cổng đăng tố cáo mở, không cần đăng nhập
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+                KIỂM TRA <span class="bg-gradient-to-r from-red-500 via-rose-400 to-orange-400 bg-clip-text text-transparent">SCAM ROBLOX</span> NHANH CHÓNG
+            </h1>
+            <p class="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto mb-8">
+                Tra cứu trước khi giao dịch theo <strong>Username, User ID Roblox, SĐT, Zalo, Facebook, TikTok, Discord</strong> hoặc <strong>STK ngân hàng</strong>.
+            </p>
+
+            <!-- Thanh tìm kiếm lớn -->
+            <form id="checkForm" class="max-w-3xl mx-auto">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-2 rounded-2xl bg-[#111827] border-2 border-gray-700/90 focus-within:border-cyan-500 shadow-2xl shadow-black/50 transition">
+                    <div class="relative flex-1 flex items-center">
+                        <svg class="w-5 h-5 text-cyan-400 ml-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="searchInput" type="text"
+                            placeholder="Nhập @Username, User ID, SĐT, Zalo, Link FB, TikTok, Discord, STK Bank..."
+                            class="w-full px-3 py-3.5 bg-transparent text-sm sm:text-base text-white placeholder:text-gray-500 focus:outline-none">
+                        <button id="clearSearchBtn" type="button" onclick="clearSearch()" title="Xóa từ khóa"
+                            class="hidden mr-2 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit"
+                        class="px-7 py-3.5 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-cyan-500/25 active:scale-95 transition shrink-0">
+                        KIỂM TRA NGAY
+                    </button>
+                </div>
+            </form>
+
+            <!-- Banner Kết quả ĐỎ / XANH -->
+            <div id="checkResultBanner" class="hidden max-w-3xl mx-auto mt-6 text-left"></div>
+        </div>
+    </section>
+
+    <!-- 3. BỐ CỤC CHÍNH 2 CỘT -->
+    <main id="scam-list" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- CỘT TRÁI (8/12) -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Bộ lọc -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-[#111827] border border-gray-800 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                            <span class="w-1.5 h-6 rounded-full bg-red-500"></span>
+                            Danh Sách Hồ Sơ Cảnh Báo
+                        </h2>
+                        <span id="resultCount" class="text-xs font-semibold text-gray-400"></span>
+                    </div>
+
+                    <!-- Lọc theo Game -->
+                    <div class="space-y-2.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label for="gameFilterSelect" class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Lọc theo Game Roblox</label>
+                            <select id="gameFilterSelect" onchange="setGameFilter(this.value)"
+                                class="w-full sm:w-64 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-[#0b0f19] border border-gray-700 text-gray-100 focus:outline-none focus:border-cyan-500">
+                                <option value="Tất cả">Tất cả (Mọi hồ sơ)</option>
+                                <option value="Tất cả game Roblox">Tất cả game Roblox (Chung / Đa game)</option>
+                                <option value="Giao dịch Robux / Acc">Giao dịch Robux / Acc</option>
+                                <optgroup label="Action &amp; Anime">
+                                    <option value="Blox Fruits">Blox Fruits</option>
+                                    <option value="Anime Defenders">Anime Defenders</option>
+                                    <option value="Anime Vanguards">Anime Vanguards</option>
+                                    <option value="Anime Adventures">Anime Adventures</option>
+                                    <option value="King Legacy">King Legacy</option>
+                                    <option value="All Star Tower Defense">All Star Tower Defense</option>
+                                    <option value="Peroxide">Peroxide</option>
+                                    <option value="Type Soul">Type Soul</option>
+                                    <option value="Shindo Life">Shindo Life</option>
+                                    <option value="Fruit Battlegrounds">Fruit Battlegrounds</option>
+                                </optgroup>
+                                <optgroup label="Combat &amp; PvP">
+                                    <option value="The Strongest Battlegrounds">The Strongest Battlegrounds</option>
+                                    <option value="Blade Ball">Blade Ball</option>
+                                    <option value="Jujutsu Shenanigans">Jujutsu Shenanigans</option>
+                                    <option value="Heroes Battlegrounds">Heroes Battlegrounds</option>
+                                    <option value="Arsenal">Arsenal</option>
+                                    <option value="Rivals">Rivals</option>
+                                    <option value="Da Hood">Da Hood</option>
+                                    <option value="BedWars">BedWars</option>
+                                </optgroup>
+                                <optgroup label="Trading &amp; Pet / Simulator">
+                                    <option value="Adopt Me!">Adopt Me!</option>
+                                    <option value="Pet Simulator 99">Pet Simulator 99</option>
+                                    <option value="Murder Mystery 2 (MM2)">Murder Mystery 2 (MM2)</option>
+                                    <option value="Fisch">Fisch</option>
+                                    <option value="Sol's RNG">Sol's RNG</option>
+                                    <option value="Bee Swarm Simulator">Bee Swarm Simulator</option>
+                                    <option value="Jailbreak">Jailbreak</option>
+                                    <option value="Toilet Tower Defense">Toilet Tower Defense</option>
+                                </optgroup>
+                                <optgroup label="Roleplay &amp; Horror &amp; Khác">
+                                    <option value="Brookhaven RP">Brookhaven RP</option>
+                                    <option value="Dress To Impress">Dress To Impress</option>
+                                    <option value="Doors">Doors</option>
+                                    <option value="Evade">Evade</option>
+                                    <option value="Piggy">Piggy</option>
+                                    <option value="Welcome to Bloxburg">Welcome to Bloxburg</option>
+                                    <option value="99 Nights in the Forest">99 Nights in the Forest</option>
+                                    <option value="Grow a Garden">Grow a Garden</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div id="gameFilters" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+                    </div>
+
+                    <!-- Lọc hình thức & Sắp xếp -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-gray-800">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label for="typeFilter" class="text-xs font-semibold text-gray-400">Hình thức:</label>
+                            <select id="typeFilter" onchange="renderReports()"
+                                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#0b0f19] border border-gray-700 text-gray-100 focus:outline-none focus:border-cyan-500">
+                                <option value="all">Tất cả hình thức</option>
+                                <option value="Fake Link">Fake Link</option>
+                                <option value="Trade Scam">Trade Scam</option>
+                                <option value="Cày thuê">Cày thuê</option>
+                                <option value="Back Acc">Back Acc</option>
+                                <option value="Fake Middleman">Fake Middleman</option>
+                                <option value="Bán Robux lậu">Bán Robux lậu</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="sortSelect" class="text-xs font-semibold text-gray-400">Sắp xếp:</label>
+                            <select id="sortSelect" onchange="renderReports()"
+                                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#0b0f19] border border-gray-700 text-gray-100 focus:outline-none focus:border-cyan-500">
+                                <option value="newest">Mới nhất</option>
+                                <option value="votes">Nhiều xác nhận nhất</option>
+                                <option value="damage">Thiệt hại lớn nhất</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách Hồ sơ -->
+                <div id="reportsList" class="space-y-4"></div>
+
+                <!-- Trạng thái trống (Empty State khi mới tạo) -->
+                <div id="emptyState" class="hidden text-center py-16 px-6 rounded-2xl bg-[#111827] border border-dashed border-gray-700">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+                        </svg>
+                    </div>
+                    <h3 id="emptyTitle" class="text-lg font-extrabold text-white mb-2">Hệ thống đang ở trạng thái mới</h3>
+                    <p id="emptyDesc" class="text-sm text-gray-400 max-w-md mx-auto mb-6 leading-relaxed">
+                        Chưa có bài tố cáo nào được đăng. Hãy nhấn nút bên dưới để đăng hồ sơ scam đầu tiên (đầy đủ SĐT, Zalo, Facebook, TikTok, Discord, STK Bank) giúp cộng đồng cảnh giác!
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="openReportModal()"
+                            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-600/25 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                            </svg>
+                            Đăng tố cáo đầu tiên
+                        </button>
+                        <button id="resetFilterBtn" type="button" onclick="resetFilters()" class="hidden px-5 py-3 rounded-xl text-sm font-bold bg-gray-800 hover:bg-gray-700 text-white transition">
+                            Đặt lại bộ lọc
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI (4/12) -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+
+                <!-- Bảng Thống Kê Nhanh -->
+                <div class="rounded-2xl bg-[#111827] border border-gray-800 p-5">
+                    <h3 class="text-sm font-extrabold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        Thống Kê Hệ Thống
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#0b0f19] border border-gray-800">
+                            <span class="text-xs font-medium text-gray-400">Tổng hồ sơ cảnh báo</span>
+                            <span id="statTotal" class="text-xl font-black text-red-500">0</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#0b0f19] border border-gray-800">
+                            <span class="text-xs font-medium text-gray-400">Tổng lượt kiểm tra</span>
+                            <span id="statSearches" class="text-xl font-black text-cyan-400">0</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#0b0f19] border border-gray-800">
+                            <span class="text-xs font-medium text-gray-400">Tổng thiệt hại ghi nhận</span>
+                            <span id="statDamage" class="text-lg font-black text-amber-400">0 đ</span>
+                        </div>
+                    </div>
+                    <!-- Xuất / Nhập nhanh trên Mobile -->
+                    <div class="flex lg:hidden items-center gap-2 mt-4 pt-4 border-t border-gray-800">
+                        <button type="button" onclick="exportData()" class="flex-1 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-200 transition">Xuất JSON</button>
+                        <label class="flex-1 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-200 text-center cursor-pointer transition">
+                            Nhập JSON
+                            <input type="file" accept=".json,application/json" class="hidden" onchange="importData(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Bảng Top Scammer -->
+                <div id="top-scammer" class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-gray-800 bg-gradient-to-r from-red-600/15 to-transparent">
+                        <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
+                            </svg>
+                            Top Scammer
+                        </h3>
+                    </div>
+                    <div id="topScammerList" class="divide-y divide-gray-800/80"></div>
+                </div>
+
+                <!-- Checklist 4 Quy Tắc -->
+                <div class="rounded-2xl bg-[#111827] border border-gray-800 p-5">
+                    <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                        Checklist 4 Quy Tắc Tránh Scam
+                    </h3>
+                    <ul class="space-y-3 text-xs sm:text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                            <span><strong>Không bấm link lạ:</strong> Tránh xa link Private Server giả dạng <code class="text-red-400">robIox.com</code>, <code class="text-red-400">.xyz</code>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                            <span><strong>Giữ kín Cookie / HAR:</strong> Không gửi <code class="text-amber-300">.ROBLOSECURITY</code> cho bất kỳ ai.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                            <span><strong>Kiểm tra User ID cố định:</strong> Display Name đổi được, luôn đối chiếu đúng <strong>User ID</strong> và <strong>STK Bank</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">4</span>
+                            <span><strong>Dùng trung gian uy tín:</strong> Giao dịch lớn bắt buộc qua Midman có bảo hiểm thật.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Lưu ý pháp lý -->
+                <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2">Lưu ý pháp lý &amp; cộng đồng</h4>
+                    <p class="text-xs text-amber-100/80 leading-relaxed">
+                        Mọi thông tin đăng tải trên <strong>checkscamrbl.com.VN</strong> do người dùng tự cung cấp nhằm mục đích cảnh giác. Vui lòng kiểm chứng kỹ trước khi kết luận và chịu trách nhiệm về tính xác thực của bài đăng.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 bg-[#0b0f19] mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+            <div>© 2026 <a href="https://checkscamrbl.com.vn" class="text-cyan-400 hover:underline font-bold">checkscamrbl.com.VN</a> — Nền tảng cảnh báo mở.</div>
+            <div class="flex items-center gap-4">
+                <span>Dữ liệu lưu tự động trên trình duyệt (<code class="text-cyan-400">localStorage</code>).</span>
+                <button type="button" onclick="resetAllData()" class="text-red-400 hover:text-red-300 font-semibold underline underline-offset-2 transition">
+                    Đặt lại dữ liệu
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 4. MODAL "GỬI TỐ CÁO" -->
+    <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="animate-modal w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#111827] border border-gray-700 shadow-2xl">
+            <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-gray-800 bg-[#111827]/95 backdrop-blur">
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">Gửi Hồ Sơ Tố Cáo Scam Roblox</h2>
+                    <p class="text-xs text-gray-400">Điền càng chi tiết càng giúp cộng đồng tra cứu chính xác</p>
+                </div>
+                <button type="button" onclick="closeReportModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="reportForm" class="p-6 space-y-5">
+                <!-- Nhóm 1: Thông tin Roblox & Phân loại -->
+                <div class="space-y-4">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">1. Thông tin tài khoản Roblox &amp; Phân loại</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Username Roblox (@...)</label>
+                            <input id="formUsername" type="text" placeholder="VD: @scammer_123"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">User ID Roblox (Cố định)</label>
+                            <input id="formUserId" type="text" placeholder="VD: 4928172635"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-amber-400/90 -mt-2">* Bắt buộc nhập ít nhất <strong>Username Roblox</strong> hoặc <strong>User ID Roblox</strong>.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Game Roblox <span class="text-red-500">*</span></label>
+                            <select id="formGame" required onchange="toggleCustomGameInput()"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                                <option value="Tất cả game Roblox">Tất cả game Roblox (Chung / Đa game)</option>
+                                <option value="Giao dịch Robux / Acc">Giao dịch Robux / Acc</option>
+                                <optgroup label="Action &amp; Anime">
+                                    <option value="Blox Fruits">Blox Fruits</option>
+                                    <option value="Anime Defenders">Anime Defenders</option>
+                                    <option value="Anime Vanguards">Anime Vanguards</option>
+                                    <option value="Anime Adventures">Anime Adventures</option>
+                                    <option value="King Legacy">King Legacy</option>
+                                    <option value="All Star Tower Defense">All Star Tower Defense</option>
+                                    <option value="Peroxide">Peroxide</option>
+                                    <option value="Type Soul">Type Soul</option>
+                                    <option value="Shindo Life">Shindo Life</option>
+                                    <option value="Fruit Battlegrounds">Fruit Battlegrounds</option>
+                                </optgroup>
+                                <optgroup label="Combat &amp; PvP">
+                                    <option value="The Strongest Battlegrounds">The Strongest Battlegrounds</option>
+                                    <option value="Blade Ball">Blade Ball</option>
+                                    <option value="Jujutsu Shenanigans">Jujutsu Shenanigans</option>
+                                    <option value="Heroes Battlegrounds">Heroes Battlegrounds</option>
+                                    <option value="Arsenal">Arsenal</option>
+                                    <option value="Rivals">Rivals</option>
+                                    <option value="Da Hood">Da Hood</option>
+                                    <option value="BedWars">BedWars</option>
+                                </optgroup>
+                                <optgroup label="Trading &amp; Pet / Simulator">
+                                    <option value="Adopt Me!">Adopt Me!</option>
+                                    <option value="Pet Simulator 99">Pet Simulator 99</option>
+                                    <option value="Murder Mystery 2 (MM2)">Murder Mystery 2 (MM2)</option>
+                                    <option value="Fisch">Fisch</option>
+                                    <option value="Sol's RNG">Sol's RNG</option>
+                                    <option value="Bee Swarm Simulator">Bee Swarm Simulator</option>
+                                    <option value="Jailbreak">Jailbreak</option>
+                                    <option value="Toilet Tower Defense">Toilet Tower Defense</option>
+                                </optgroup>
+                                <optgroup label="Roleplay &amp; Horror &amp; Khác">
+                                    <option value="Brookhaven RP">Brookhaven RP</option>
+                                    <option value="Dress To Impress">Dress To Impress</option>
+                                    <option value="Doors">Doors</option>
+                                    <option value="Evade">Evade</option>
+                                    <option value="Piggy">Piggy</option>
+                                    <option value="Welcome to Bloxburg">Welcome to Bloxburg</option>
+                                    <option value="99 Nights in the Forest">99 Nights in the Forest</option>
+                                    <option value="Grow a Garden">Grow a Garden</option>
+                                </optgroup>
+                                <option value="__custom__">Game Roblox khác (tự nhập tên game)...</option>
+                            </select>
+                            <input id="formCustomGame" type="text" placeholder="Nhập tên game Roblox khác..."
+                                class="hidden mt-2 w-full px-3.5 py-2 rounded-xl text-sm bg-[#0b0f19] border border-cyan-500/70 text-white placeholder:text-gray-500 focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Hình thức lừa đảo <span class="text-red-500">*</span></label>
+                            <select id="formType" required
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                                <option value="Fake Link">Fake Link</option>
+                                <option value="Trade Scam">Trade Scam</option>
+                                <option value="Cày thuê">Cày thuê</option>
+                                <option value="Back Acc">Back Acc</option>
+                                <option value="Fake Middleman">Fake Middleman</option>
+                                <option value="Bán Robux lậu">Bán Robux lậu</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Thiệt hại (VNĐ)</label>
+                            <input id="formDamage" type="number" min="0" placeholder="VD: 500000"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+
+                    <!-- MỚI: HÌNH ẢNH BẰNG CHỨNG -->
+                    <div class="space-y-3 pt-1">
+                        <label class="block text-xs font-semibold text-gray-300">
+                            Hình ảnh bằng chứng <span class="text-gray-500 font-normal">(Tải nhiều ảnh từ máy hoặc dán link ảnh — tự động nén tối ưu)</span>
+                        </label>
+
+                        <!-- Vùng kéo thả / chọn ảnh -->
+                        <div id="dropZone"
+                            class="relative flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-gray-700 bg-[#0b0f19] hover:border-cyan-500/70 transition cursor-pointer text-center">
+                            <input id="formImageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple
+                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            <svg class="w-8 h-8 text-cyan-400 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                            </svg>
+                            <div class="text-xs sm:text-sm font-semibold text-gray-200">Kéo &amp; thả ảnh vào đây hoặc <span class="text-cyan-400 underline">chọn từ thiết bị</span></div>
+                            <div class="text-[11px] text-gray-500 mt-1">Hỗ trợ JPG, PNG, WebP (Tối đa 8 ảnh / hồ sơ)</div>
+                        </div>
+
+                        <!-- Hoặc thêm bằng URL ảnh -->
+                        <div class="flex items-center gap-2">
+                            <input id="formImageUrlInput" type="text" placeholder="Hoặc dán URL ảnh trực tiếp (https://...jpg/.png)"
+                                class="flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                            <button type="button" onclick="addImageFromUrl()"
+                                class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-cyan-300 border border-gray-700 shrink-0 transition">
+                                + Thêm ảnh
+                            </button>
+                        </div>
+
+                        <!-- Xem trước ảnh đã chọn -->
+                        <div id="formImagePreviews" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 2: Liên hệ & Mạng xã hội của Scammer -->
+                <div class="space-y-4 pt-4 border-t border-gray-800">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">2. Thông tin liên hệ &amp; Mạng xã hội (SĐT, Zalo, FB, TikTok, Discord)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Số điện thoại (SĐT)</label>
+                            <input id="formPhone" type="text" placeholder="VD: 0912345678"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Zalo (SĐT hoặc Link Zalo)</label>
+                            <input id="formZalo" type="text" placeholder="VD: 0912345678 hoặc https://zalo.me/..."
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Link Facebook (FB)</label>
+                            <input id="formFacebook" type="text" placeholder="VD: https://facebook.com/..."
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Link TikTok (TT)</label>
+                            <input id="formTiktok" type="text" placeholder="VD: https://tiktok.com/@..."
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Link / ID Discord</label>
+                            <input id="formDiscord" type="text" placeholder="VD: scammer_user hoặc ID 123456789012345678"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 3: Ngân hàng -->
+                <div class="space-y-4 pt-4 border-t border-gray-800">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">3. Số tài khoản ngân hàng (STK Bank)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Số tài khoản (STK)</label>
+                            <input id="formBankAccount" type="text" placeholder="VD: 1029384756"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Tên ngân hàng</label>
+                            <input id="formBankName" type="text" placeholder="VD: MB Bank, Vietcombank, Momo..."
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Tên chủ tài khoản</label>
+                            <input id="formBankOwner" type="text" placeholder="VD: NGUYEN VAN A"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-sm uppercase bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhóm 4: Chi tiết & Bằng chứng -->
+                <div class="space-y-4 pt-4 border-t border-gray-800">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">4. Chi tiết vụ việc &amp; Bằng chứng</div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Mô tả chi tiết vụ việc <span class="text-red-500">*</span></label>
+                        <textarea id="formDescription" required rows="4" placeholder="Ghi rõ diễn biến giao dịch, thủ đoạn lừa đảo, thời gian xảy ra..."
+                            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500 resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Link ảnh bằng chứng (Tùy chọn)</label>
+                        <input id="formEvidence" type="text" placeholder="Dán link Imgur, Google Drive, ảnh bill chuyển khoản..."
+                            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#0b0f19] border border-gray-700 text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-800 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeReportModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:bg-gray-800 transition">Hủy</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-600/25 transition">
+                        ĐĂNG TỐ CÁO NGAY
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. MODAL XEM CHI TIẾT -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="animate-modal w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111827] border border-gray-700 shadow-2xl">
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- 6. LIGHTBOX XEM ẢNH PHÓNG TO -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/92 backdrop-blur-md">
+        <button type="button" onclick="closeLightbox()" title="Đóng (Esc)"
+            class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-gray-900/90 border border-gray-700 text-gray-200 hover:text-white hover:bg-gray-800 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+
+        <button id="lightboxPrev" type="button" onclick="stepLightbox(-1)" title="Ảnh trước"
+            class="hidden absolute left-3 sm:left-6 z-10 p-3 rounded-full bg-gray-900/85 border border-gray-700 text-white hover:bg-cyan-600 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+            </svg>
+        </button>
+
+        <div class="relative max-w-5xl w-full flex flex-col items-center">
+            <img id="lightboxImg" src="" alt="Hình ảnh bằng chứng"
+                class="max-h-[82vh] max-w-full w-auto rounded-2xl border border-gray-700 shadow-2xl object-contain bg-[#0b0f19]">
+            <div id="lightboxCounter" class="mt-3 px-3.5 py-1 rounded-full bg-gray-900/90 border border-gray-700 text-xs font-semibold text-gray-300"></div>
+        </div>
+
+        <button id="lightboxNext" type="button" onclick="stepLightbox(1)" title="Ảnh tiếp theo"
+            class="hidden absolute right-3 sm:right-6 z-10 p-3 rounded-full bg-gray-900/85 border border-gray-700 text-white hover:bg-cyan-600 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm"></div>
+
+    <script>
+        // ============================================================
+        // CẤU HÌNH (KHÔNG CÓ DỮ LIỆU MẪU - TRẠNG THÁI NHƯ MỚI)
+        // ============================================================
+        const STORAGE_KEY = 'checkscam_roblox_public_v2';
+        const VOTED_KEY = 'checkscam_roblox_voted_v2';
+        const SEARCH_COUNT_KEY = 'checkscam_roblox_searches_v2';
+
+        const GAMES = [
+            'Tất cả',
+            'Tất cả game Roblox',
+            'Blox Fruits',
+            'Adopt Me!',
+            'Pet Simulator 99',
+            'Murder Mystery 2 (MM2)',
+            'Blade Ball',
+            'Anime Vanguards',
+            'Fisch',
+            'Giao dịch Robux / Acc'
+        ];
+
+        const TYPE_BADGES = {
+            'Fake Link': 'bg-red-500/15 text-red-400 border-red-500/30',
+            'Trade Scam': 'bg-orange-500/15 text-orange-400 border-orange-500/30',
+            'Cày thuê': 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+            'Back Acc': 'bg-rose-500/15 text-rose-400 border-rose-500/30',
+            'Fake Middleman': 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+            'Bán Robux lậu': 'bg-pink-500/15 text-pink-400 border-pink-500/30',
+            'Khác': 'bg-gray-500/15 text-gray-300 border-gray-500/30'
+        };
+
+        let reports = [];
+        let votedIds = [];
+        let activeGame = 'Tất cả';
+        let totalSearches = 0;
+
+        // Trạng thái hình ảnh bằng chứng trong form & Lightbox
+        const MAX_IMAGES = 8;
+        let pendingImages = [];
+        let lightboxImages = [];
+        let lightboxIndex = 0;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                reports = saved ? JSON.parse(saved) : [];
+                if (!Array.isArray(reports)) reports = [];
+            } catch {
+                reports = [];
+            }
+
+            try {
+                const savedVotes = localStorage.getItem(VOTED_KEY);
+                votedIds = savedVotes ? JSON.parse(savedVotes) : [];
+            } catch {
+                votedIds = [];
+            }
+
+            try {
+                totalSearches = Number(localStorage.getItem(SEARCH_COUNT_KEY)) || 0;
+            } catch {
+                totalSearches = 0;
+            }
+        }
+
+        function saveReports() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+                return true;
+            } catch {
+                showToast('Bộ nhớ trình duyệt (localStorage) đã đầy! Hãy xóa bớt ảnh hoặc hồ sơ cũ.', 'error');
+                return false;
+            }
+        }
+        function saveVotes() {
+            try { localStorage.setItem(VOTED_KEY, JSON.stringify(votedIds)); } catch {}
+        }
+        function saveSearchCount() {
+            try { localStorage.setItem(SEARCH_COUNT_KEY, String(totalSearches)); } catch {}
+        }
+
+        function resetAllData() {
+            reports = [];
+            votedIds = [];
+            totalSearches = 0;
+            pendingImages = [];
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(VOTED_KEY);
+                localStorage.removeItem(SEARCH_COUNT_KEY);
+            } catch {}
+            renderPendingImages();
+            updateStats();
+            renderTopScammers();
+            renderReports();
+            document.getElementById('checkResultBanner').classList.add('hidden');
+            showToast('Đã đặt lại toàn bộ dữ liệu về trạng thái mới.', 'info');
+        }
+
+        // ============================================================
+        // XỬ LÝ HÌNH ẢNH BẰNG CHỨNG (NÉN CANVAS, PREVIEW, GALLERY, LIGHTBOX)
+        // ============================================================
+        function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Read error'));
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Image decode error'));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#0b0f19';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleImageFiles(fileList) {
+            const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+
+            for (const file of files) {
+                if (pendingImages.length >= MAX_IMAGES) {
+                    showToast(`Chỉ được đính kèm tối đa ${MAX_IMAGES} ảnh cho mỗi hồ sơ.`, 'info');
+                    break;
+                }
+                try {
+                    const dataUrl = await compressImageFile(file);
+                    pendingImages.push(dataUrl);
+                } catch {
+                    showToast(`Không thể xử lý ảnh "${file.name}".`, 'error');
+                }
+            }
+            renderPendingImages();
+            document.getElementById('formImageFiles').value = '';
+        }
+
+        function addImageFromUrl() {
+            const input = document.getElementById('formImageUrlInput');
+            const url = safeUrl(input.value);
+            if (!url) {
+                showToast('Vui lòng nhập URL ảnh hợp lệ (bắt đầu bằng https://...)', 'error');
+                return;
+            }
+            if (pendingImages.length >= MAX_IMAGES) {
+                showToast(`Chỉ được đính kèm tối đa ${MAX_IMAGES} ảnh cho mỗi hồ sơ.`, 'info');
+                return;
+            }
+            pendingImages.push(url);
+            input.value = '';
+            renderPendingImages();
+            showToast('Đã thêm ảnh từ đường dẫn.', 'success');
+        }
+
+        function removePendingImage(index) {
+            pendingImages.splice(index, 1);
+            renderPendingImages();
+        }
+
+        function renderPendingImages() {
+            const container = document.getElementById('formImagePreviews');
+            if (!pendingImages.length) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            container.classList.remove('hidden');
+            container.innerHTML = pendingImages.map((src, idx) => `
+                <div class="relative group aspect-square rounded-xl overflow-hidden bg-[#0b0f19] border border-gray-700">
+                    <img src="${escapeHTML(src)}" alt="Preview ${idx + 1}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removePendingImage(${idx})" title="Xóa ảnh này"
+                        class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs font-black flex items-center justify-center shadow-lg transition">
+                        ✕
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function buildImageGallery(item, maxThumbnails = 4) {
+            const imgs = Array.isArray(item.images) ? item.images : [];
+            if (!imgs.length) return '';
+
+            const visible = imgs.slice(0, maxThumbnails);
+            const remaining = imgs.length - maxThumbnails;
+
+            return `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                    ${visible.map((src, idx) => {
+                        const isLastOverflow = idx === maxThumbnails - 1 && remaining > 0;
+                        return `
+                            <button type="button" onclick="openLightboxById('${item.id}', ${idx})"
+                                class="relative group aspect-video sm:aspect-square rounded-xl overflow-hidden bg-[#0b0f19] border border-gray-700/90 hover:border-cyan-400 transition">
+                                <img src="${escapeHTML(src)}" alt="Bằng chứng ${idx + 1}" loading="lazy"
+                                    onerror="this.src='https://placehold.co/400x400/111827/6b7280?text=Loi+anh'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                ${isLastOverflow ? `
+                                    <div class="absolute inset-0 bg-black/65 flex items-center justify-center text-white font-black text-base">
+                                        +${remaining}
+                                    </div>
+                                ` : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function openLightboxById(reportId, startIndex = 0) {
+            const item = reports.find(r => r.id === reportId);
+            if (!item || !Array.isArray(item.images) || !item.images.length) return;
+            lightboxImages = item.images;
+            lightboxIndex = Math.max(0, Math.min(startIndex, lightboxImages.length - 1));
+            updateLightboxUI();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightboxUI() {
+            const img = document.getElementById('lightboxImg');
+            const counter = document.getElementById('lightboxCounter');
+            const prevBtn = document.getElementById('lightboxPrev');
+            const nextBtn = document.getElementById('lightboxNext');
+
+            img.src = lightboxImages[lightboxIndex] || '';
+            counter.textContent = `Ảnh ${lightboxIndex + 1} / ${lightboxImages.length}`;
+
+            const multi = lightboxImages.length > 1;
+            prevBtn.classList.toggle('hidden', !multi);
+            nextBtn.classList.toggle('hidden', !multi);
+        }
+
+        function stepLightbox(delta) {
+            if (lightboxImages.length <= 1) return;
+            lightboxIndex = (lightboxIndex + delta + lightboxImages.length) % lightboxImages.length;
+            updateLightboxUI();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            if (document.getElementById('detailModal').classList.contains('hidden') &&
+                document.getElementById('reportModal').classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(reports, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `checkscamrbl.com.VN-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Đã xuất ${reports.length} hồ sơ ra file JSON.`, 'success');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed)) throw new Error('Invalid format');
+                    reports = parsed;
+                    saveReports();
+                    updateStats();
+                    renderTopScammers();
+                    renderReports();
+                    showToast(`Đã nhập thành công ${reports.length} hồ sơ!`, 'success');
+                } catch {
+                    showToast('File JSON không hợp lệ.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ============================================================
+        // TIỆN ÍCH
+        // ============================================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function safeUrl(raw) {
+            if (!raw) return '';
+            const trimmed = raw.trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (trimmed.includes('.') && !trimmed.includes(' ')) return 'https://' + trimmed;
+            return '';
+        }
+
+        function formatMoney(num) {
+            const n = Number(num) || 0;
+            if (n <= 0) return '0 đ';
+            return new Intl.NumberFormat('vi-VN').format(n) + ' đ';
+        }
+
+        function formatDate(iso) {
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return 'Hôm nay';
+            return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function copyText(text, label = 'thông tin') {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Đã sao chép ${label}`, 'success');
+            } catch {
+                showToast('Không thể sao chép tự động.', 'error');
+            }
+            document.body.removeChild(el);
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const color = type === 'success'
+                ? 'bg-emerald-600 border-emerald-500 text-white'
+                : type === 'error'
+                ? 'bg-red-600 border-red-500 text-white'
+                : 'bg-gray-800 border-gray-700 text-white';
+
+            toast.className = `animate-toast px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold ${color}`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+
+        // ============================================================
+        // THỐNG KÊ, BỘ LỌC & TOP SCAMMER
+        // ============================================================
+        function updateStats() {
+            const totalDamage = reports.reduce((sum, r) => sum + (Number(r.damage) || 0), 0);
+            document.getElementById('statTotal').textContent = reports.length;
+            document.getElementById('statSearches').textContent = new Intl.NumberFormat('vi-VN').format(totalSearches);
+            document.getElementById('statDamage').textContent = formatMoney(totalDamage);
+        }
+
+        function renderGameFilters() {
+            const container = document.getElementById('gameFilters');
+            container.innerHTML = GAMES.map(game => {
+                const active = activeGame === game;
+                const cls = active
+                    ? 'bg-cyan-500 text-[#0b0f19] border-cyan-400 font-bold shadow-md shadow-cyan-500/20'
+                    : 'bg-[#0b0f19] text-gray-300 border-gray-700 hover:border-cyan-500/60 hover:text-white';
+                return `
+                    <button type="button" onclick="setGameFilter('${game}')"
+                        class="px-3.5 py-2 rounded-xl text-xs border whitespace-nowrap shrink-0 transition ${cls}">
+                        ${escapeHTML(game)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setGameFilter(game) {
+            activeGame = game;
+            const selectEl = document.getElementById('gameFilterSelect');
+            if (selectEl) {
+                const hasOption = Array.from(selectEl.options).some(opt => opt.value === game);
+                selectEl.value = hasOption ? game : 'Tất cả';
+            }
+            renderGameFilters();
+            renderReports();
+        }
+
+        function resetFilters() {
+            activeGame = 'Tất cả';
+            const selectEl = document.getElementById('gameFilterSelect');
+            if (selectEl) selectEl.value = 'Tất cả';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('typeFilter').value = 'all';
+            document.getElementById('sortSelect').value = 'newest';
+            document.getElementById('checkResultBanner').classList.add('hidden');
+            renderGameFilters();
+            renderReports();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('checkResultBanner').classList.add('hidden');
+            renderReports();
+        }
+
+        function renderTopScammers() {
+            const container = document.getElementById('topScammerList');
+            if (reports.length === 0) {
+                container.innerHTML = `
+                    <div class="px-5 py-8 text-center text-xs text-gray-500">
+                        Chưa có dữ liệu Top Scammer. Bảng xếp hạng sẽ tự động cập nhật khi có bài tố cáo.
+                    </div>
+                `;
+                return;
+            }
+
+            const top = [...reports]
+                .sort((a, b) => (b.votes || 0) - (a.votes || 0))
+                .slice(0, 5);
+
+            container.innerHTML = top.map((item, idx) => {
+                const rankClass = idx === 0
+                    ? 'bg-red-600 text-white'
+                    : idx === 1
+                    ? 'bg-orange-500 text-white'
+                    : idx === 2
+                    ? 'bg-amber-500 text-[#0b0f19]'
+                    : 'bg-gray-800 text-gray-300';
+
+                const displayTitle = item.username || `ID: ${item.userId}`;
+                return `
+                    <button type="button" onclick="openDetailModal('${item.id}')"
+                        class="w-full px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-gray-800/50 transition text-left">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center shrink-0 ${rankClass}">${idx + 1}</span>
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-white truncate">${escapeHTML(displayTitle)}</div>
+                                <div class="text-[11px] text-gray-400 truncate">${escapeHTML(item.game)} • ${escapeHTML(item.type)}</div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-xs font-extrabold text-red-400">${item.votes || 0} xác nhận</div>
+                            <div class="text-[10px] text-gray-500">${formatMoney(item.damage)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // TRA CỨU TẤT CẢ CÁC TRƯỜNG & BANNER ĐỎ / XANH
+        // ============================================================
+        function getMatches(query) {
+            const q = query.trim().toLowerCase().replace(/^@/, '');
+            if (!q) return reports;
+            return reports.filter(item => {
+                const haystack = [
+                    item.username,
+                    (item.username || '').replace(/^@/, ''),
+                    item.userId,
+                    item.phone,
+                    item.zalo,
+                    item.facebook,
+                    item.tiktok,
+                    item.discord,
+                    item.bankAccount,
+                    item.bankName,
+                    item.bankOwner,
+                    item.game,
+                    item.type,
+                    item.description
+                ].join(' ').toLowerCase();
+                return haystack.includes(q);
+            });
+        }
+
+        function runCheck() {
+            const query = document.getElementById('searchInput').value.trim();
+            const banner = document.getElementById('checkResultBanner');
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !query);
+
+            if (!query) {
+                banner.classList.add('hidden');
+                renderReports();
+                return;
+            }
+
+            totalSearches += 1;
+            saveSearchCount();
+            updateStats();
+
+            const matches = getMatches(query);
+            banner.classList.remove('hidden');
+
+            if (matches.length > 0) {
+                const totalDamage = matches.reduce((sum, r) => sum + (Number(r.damage) || 0), 0);
+                const totalVotes = matches.reduce((sum, r) => sum + (Number(r.votes) || 0), 0);
+
+                banner.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-red-600/15 border-2 border-red-500/70 shadow-lg shadow-red-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-sm sm:text-base font-black text-red-400 uppercase">CẢNH BÁO NGUY HIỂM: TÌM THẤY ${matches.length} HỒ SƠ SCAM!</div>
+                                <p class="text-xs sm:text-sm text-gray-200 mt-1">
+                                    Từ khóa <strong class="text-white">"${escapeHTML(query)}"</strong> có <strong class="text-red-400">${totalVotes} lượt xác nhận</strong>.
+                                    Tổng thiệt hại: <strong class="text-amber-300">${formatMoney(totalDamage)}</strong>.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="#scam-list" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white text-center shrink-0 transition">
+                            Xem hồ sơ ↓
+                        </a>
+                    </div>
+                `;
+                document.getElementById('scam-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                banner.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500/70 shadow-lg shadow-emerald-900/20 flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-[#0b0f19]" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm sm:text-base font-black text-emerald-400 uppercase">AN TOÀN: CHƯA CÓ TỐ CÁO NÀO</div>
+                            <p class="text-xs sm:text-sm text-gray-200 mt-1">
+                                Chưa ghi nhận thông tin <strong class="text-white">"${escapeHTML(query)}"</strong> trong hệ thống. Vẫn nên kiểm tra kỹ và ưu tiên dùng trung gian uy tín khi giao dịch lớn!
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderReports();
+        }
+
+        document.getElementById('checkForm').addEventListener('submit', e => {
+            e.preventDefault();
+            runCheck();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function () {
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !this.value);
+            renderReports();
+        });
+
+        // ============================================================
+        // RENDER THẺ THÔNG TIN LIÊN HỆ (SĐT, ZALO, FB, TIKTOK, DISCORD, BANK)
+        // ============================================================
+        function buildContactBadges(item) {
+            const badges = [];
+
+            if (item.phone) {
+                badges.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs">
+                        <span class="font-bold text-emerald-400">SĐT:</span>
+                        <span class="font-mono text-gray-100">${escapeHTML(item.phone)}</span>
+                        <button type="button" onclick="copyText('${escapeHTML(item.phone).replace(/'/g, "\\'")}', 'SĐT')" class="ml-1 text-emerald-300 hover:text-white" title="Sao chép SĐT">📋</button>
+                    </div>
+                `);
+            }
+
+            if (item.zalo) {
+                const url = safeUrl(item.zalo);
+                const inner = url
+                    ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white truncate max-w-[140px]">${escapeHTML(item.zalo)}</a>`
+                    : `<span class="font-mono truncate max-w-[140px]">${escapeHTML(item.zalo)}</span>`;
+                badges.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/25 text-xs text-sky-300">
+                        <span class="font-bold text-sky-400">Zalo:</span>
+                        ${inner}
+                        <button type="button" onclick="copyText('${escapeHTML(item.zalo).replace(/'/g, "\\'")}', 'Zalo')" class="ml-1 hover:text-white" title="Sao chép Zalo">📋</button>
+                    </div>
+                `);
+            }
+
+            if (item.facebook) {
+                const url = safeUrl(item.facebook);
+                const inner = url
+                    ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white truncate max-w-[140px]">Mở Facebook</a>`
+                    : `<span class="truncate max-w-[140px]">${escapeHTML(item.facebook)}</span>`;
+                badges.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/25 text-xs text-blue-300">
+                        <span class="font-bold text-blue-400">FB:</span>
+                        ${inner}
+                        <button type="button" onclick="copyText('${escapeHTML(item.facebook).replace(/'/g, "\\'")}', 'Link Facebook')" class="ml-1 hover:text-white" title="Sao chép FB">📋</button>
+                    </div>
+                `);
+            }
+
+            if (item.tiktok) {
+                const url = safeUrl(item.tiktok);
+                const inner = url
+                    ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-white truncate max-w-[140px]">Mở TikTok</a>`
+                    : `<span class="truncate max-w-[140px]">${escapeHTML(item.tiktok)}</span>`;
+                badges.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-pink-500/10 border border-pink-500/25 text-xs text-pink-300">
+                        <span class="font-bold text-pink-400">TikTok:</span>
+                        ${inner}
+                        <button type="button" onclick="copyText('${escapeHTML(item.tiktok).replace(/'/g, "\\'")}', 'Link TikTok')" class="ml-1 hover:text-white" title="Sao chép TikTok">📋</button>
+                    </div>
+                `);
+            }
+
+            if (item.discord) {
+                badges.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-300">
+                        <span class="font-bold text-indigo-400">Discord:</span>
+                        <span class="truncate max-w-[140px]">${escapeHTML(item.discord)}</span>
+                        <button type="button" onclick="copyText('${escapeHTML(item.discord).replace(/'/g, "\\'")}', 'Discord')" class="ml-1 hover:text-white" title="Sao chép Discord">📋</button>
+                    </div>
+                `);
+            }
+
+            if (item.bankAccount || item.bankName || item.bankOwner) {
+                const bankStr = [item.bankName, item.bankAccount, item.bankOwner].filter(Boolean).join(' • ');
+                badges.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200">
+                        <span class="font-bold text-amber-400">Bank:</span>
+                        <span class="font-mono">${escapeHTML(bankStr)}</span>
+                        <button type="button" onclick="copyText('${escapeHTML(item.bankAccount || bankStr).replace(/'/g, "\\'")}', 'STK Bank')" class="ml-1 text-amber-300 hover:text-white" title="Sao chép STK">📋</button>
+                    </div>
+                `);
+            }
+
+            return badges.length > 0
+                ? `<div class="flex flex-wrap gap-2 mb-3">${badges.join('')}</div>`
+                : '';
+        }
+
+        // ============================================================
+        // RENDER DANH SÁCH HỒ SƠ
+        // ============================================================
+        function renderReports() {
+            const query = document.getElementById('searchInput').value.trim();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const sort = document.getElementById('sortSelect').value;
+
+            let list = getMatches(query).filter(item => {
+                if (activeGame !== 'Tất cả' && item.game !== activeGame) return false;
+                if (typeFilter !== 'all' && item.type !== typeFilter) return false;
+                return true;
+            });
+
+            if (sort === 'newest') {
+                list.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (sort === 'votes') {
+                list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            } else if (sort === 'damage') {
+                list.sort((a, b) => (b.damage || 0) - (a.damage || 0));
+            }
+
+            document.getElementById('resultCount').textContent = `Hiển thị ${list.length} / ${reports.length} hồ sơ`;
+            const container = document.getElementById('reportsList');
+            const emptyState = document.getElementById('emptyState');
+            const emptyTitle = document.getElementById('emptyTitle');
+            const emptyDesc = document.getElementById('emptyDesc');
+            const resetBtn = document.getElementById('resetFilterBtn');
+
+            if (list.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                if (reports.length === 0) {
+                    emptyTitle.textContent = 'Hệ thống đang ở trạng thái mới';
+                    emptyDesc.textContent = 'Chưa có bài tố cáo nào được đăng. Hãy nhấn nút bên dưới để đăng hồ sơ scam đầu tiên (đầy đủ SĐT, Zalo, Facebook, TikTok, Discord, STK Bank) giúp cộng đồng cảnh giác!';
+                    resetBtn.classList.add('hidden');
+                } else {
+                    emptyTitle.textContent = 'Không tìm thấy hồ sơ khớp bộ lọc';
+                    emptyDesc.textContent = 'Thử xóa từ khóa hoặc đặt lại bộ lọc để xem toàn bộ hồ sơ đã đăng.';
+                    resetBtn.classList.remove('hidden');
+                }
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            container.innerHTML = list.map(item => {
+                const badgeCls = TYPE_BADGES[item.type] || TYPE_BADGES['Khác'];
+                const hasVoted = votedIds.includes(item.id);
+                const title = item.username || `User ID: ${item.userId}`;
+
+                return `
+                    <article class="p-5 rounded-2xl bg-[#111827] border border-gray-800 hover:border-cyan-500/50 transition group">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${escapeHTML(item.type)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25">${escapeHTML(item.game)}</span>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-white group-hover:text-cyan-400 transition truncate">${escapeHTML(title)}</h3>
+                                ${item.userId ? `<div class="text-xs font-mono text-gray-400 mt-0.5">User ID: <span class="text-gray-200 font-semibold">${escapeHTML(item.userId)}</span> <button type="button" onclick="copyText('${escapeHTML(item.userId).replace(/'/g, "\\'")}', 'User ID')" class="ml-1 text-cyan-400 hover:underline">Copy</button></div>` : ''}
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <div class="text-xs text-gray-400">Thiệt hại</div>
+                                <div class="text-base font-black text-red-400">${formatMoney(item.damage)}</div>
+                                <div class="text-[11px] text-gray-500">${formatDate(item.date)}</div>
+                            </div>
+                        </div>
+
+                        ${buildContactBadges(item)}
+
+                        <p class="text-sm text-gray-300 line-clamp-2 leading-relaxed mb-4">${escapeHTML(item.description)}</p>
+
+                        ${buildImageGallery(item, 4)}
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gray-800/80">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="toggleVote('${item.id}')"
+                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition ${hasVoted
+                                        ? 'bg-red-600 border-red-500 text-white'
+                                        : 'bg-gray-800 border-gray-700 text-gray-200 hover:border-red-500 hover:text-red-400'}">
+                                    <span>${hasVoted ? 'Đã xác nhận' : 'Xác nhận gặp scam'} (+1) • ${item.votes || 0}</span>
+                                </button>
+                                <button type="button" onclick="deleteReport('${item.id}')"
+                                    class="px-3 py-2 rounded-xl text-xs font-bold bg-gray-800/80 hover:bg-red-600/20 text-gray-400 hover:text-red-400 border border-gray-700 hover:border-red-500/40 transition">
+                                    Xóa bài
+                                </button>
+                            </div>
+                            <button type="button" onclick="openDetailModal('${item.id}')"
+                                class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition">
+                                Xem chi tiết
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // ĐĂNG, XÓA, VOTE & XEM CHI TIẾT
+        // ============================================================
+        function toggleVote(id) {
+            const report = reports.find(r => r.id === id);
+            if (!report) return;
+
+            const idx = votedIds.indexOf(id);
+            if (idx === -1) {
+                votedIds.push(id);
+                report.votes = (report.votes || 0) + 1;
+                showToast('Đã xác nhận gặp scam!', 'success');
+            } else {
+                votedIds.splice(idx, 1);
+                report.votes = Math.max(0, (report.votes || 1) - 1);
+            }
+
+            saveVotes();
+            saveReports();
+            renderReports();
+            renderTopScammers();
+        }
+
+        function deleteReport(id) {
+            reports = reports.filter(r => r.id !== id);
+            votedIds = votedIds.filter(v => v !== id);
+            saveReports();
+            saveVotes();
+            updateStats();
+            renderTopScammers();
+            renderReports();
+            closeDetailModal();
+            showToast('Đã xóa hồ sơ tố cáo.', 'info');
+        }
+
+        function openReportModal() {
+            document.getElementById('reportModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            toggleCustomGameInput();
+        }
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function toggleCustomGameInput() {
+            const gameSelect = document.getElementById('formGame');
+            const customInput = document.getElementById('formCustomGame');
+            if (!gameSelect || !customInput) return;
+            const isCustom = gameSelect.value === '__custom__';
+            customInput.classList.toggle('hidden', !isCustom);
+            customInput.required = isCustom;
+            if (isCustom) customInput.focus();
+            else customInput.value = '';
+        }
+
+        document.getElementById('reportForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            let username = document.getElementById('formUsername').value.trim();
+            const userId = document.getElementById('formUserId').value.trim();
+
+            if (!username && !userId) {
+                showToast('Vui lòng nhập ít nhất Username Roblox hoặc User ID Roblox!', 'error');
+                return;
+            }
+            if (username && !username.startsWith('@')) username = '@' + username;
+
+            const selectedGame = document.getElementById('formGame').value;
+            let finalGame = selectedGame;
+            if (selectedGame === '__custom__') {
+                finalGame = document.getElementById('formCustomGame').value.trim();
+                if (!finalGame) {
+                    showToast('Vui lòng nhập tên game Roblox khác!', 'error');
+                    document.getElementById('formCustomGame').focus();
+                    return;
+                }
+            }
+
+            const newItem = {
+                id: 'rbx-' + Date.now(),
+                username,
+                userId,
+                game: finalGame,
+                type: document.getElementById('formType').value,
+                damage: Number(document.getElementById('formDamage').value) || 0,
+                phone: document.getElementById('formPhone').value.trim(),
+                zalo: document.getElementById('formZalo').value.trim(),
+                facebook: document.getElementById('formFacebook').value.trim(),
+                tiktok: document.getElementById('formTiktok').value.trim(),
+                discord: document.getElementById('formDiscord').value.trim(),
+                bankAccount: document.getElementById('formBankAccount').value.trim(),
+                bankName: document.getElementById('formBankName').value.trim(),
+                bankOwner: document.getElementById('formBankOwner').value.trim().toUpperCase(),
+                description: document.getElementById('formDescription').value.trim(),
+                evidence: document.getElementById('formEvidence').value.trim(),
+                images: [...pendingImages],
+                date: new Date().toISOString(),
+                votes: 1
+            };
+
+            reports.unshift(newItem);
+            if (!saveReports()) {
+                reports.shift();
+                return;
+            }
+            votedIds.push(newItem.id);
+            saveVotes();
+            updateStats();
+            renderTopScammers();
+            renderReports();
+
+            pendingImages = [];
+            renderPendingImages();
+            this.reset();
+            toggleCustomGameInput();
+            closeReportModal();
+            showToast('Đăng hồ sơ tố cáo thành công!', 'success');
+        });
+
+        function openDetailModal(id) {
+            const item = reports.find(r => r.id === id);
+            if (!item) return;
+
+            const badgeCls = TYPE_BADGES[item.type] || TYPE_BADGES['Khác'];
+            const hasVoted = votedIds.includes(item.id);
+            const title = item.username || `User ID: ${item.userId}`;
+            const content = document.getElementById('detailContent');
+
+            const evidenceUrl = safeUrl(item.evidence);
+            const evidenceHtml = item.evidence
+                ? (evidenceUrl
+                    ? `<a href="${escapeHTML(evidenceUrl)}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline break-all">${escapeHTML(item.evidence)}</a>`
+                    : `<span class="text-gray-200 break-words">${escapeHTML(item.evidence)}</span>`)
+                : '<span class="text-gray-500">Không có bằng chứng đính kèm.</span>';
+
+            content.innerHTML = `
+                <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${badgeCls}">${escapeHTML(item.type)}</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25">${escapeHTML(item.game)}</span>
+                    </div>
+                    <button type="button" onclick="closeDetailModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-2xl font-black text-white">${escapeHTML(title)}</h2>
+                            <p class="text-xs text-gray-400 mt-1">Đăng ngày: ${formatDate(item.date)} • <strong class="text-red-400">${item.votes || 0} lượt xác nhận</strong></p>
+                        </div>
+                        <div class="sm:text-right">
+                            <div class="text-xs text-gray-400">Thiệt hại</div>
+                            <div class="text-xl font-black text-red-400">${formatMoney(item.damage)}</div>
+                        </div>
+                    </div>
+
+                    ${item.userId ? `
+                    <div class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0b0f19] border border-gray-800">
+                        <div>
+                            <div class="text-[11px] text-gray-400">User ID Roblox</div>
+                            <div class="text-sm font-mono font-bold text-white">${escapeHTML(item.userId)}</div>
+                        </div>
+                        <button type="button" onclick="copyText('${escapeHTML(item.userId).replace(/'/g, "\\'")}', 'User ID')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-800 hover:bg-gray-700 text-cyan-300">Copy</button>
+                    </div>` : ''}
+
+                    <div>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-2">Thông tin liên hệ &amp; Ngân hàng</h4>
+                        ${buildContactBadges(item) || '<p class="text-xs text-gray-500">Không có thông tin liên hệ bổ sung.</p>'}
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-white mb-1.5">Mô tả chi tiết vụ việc</h4>
+                        <p class="text-sm text-gray-300 leading-relaxed whitespace-pre-line">${escapeHTML(item.description)}</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-[#0b0f19] border border-gray-800">
+                        <div class="text-xs font-bold text-gray-400 mb-1">Link bằng chứng</div>
+                        <div class="text-xs sm:text-sm">${evidenceHtml}</div>
+                    </div>
+
+                    ${Array.isArray(item.images) && item.images.length > 0 ? `
+                    <div>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-2">Hình ảnh bằng chứng (${item.images.length})</h4>
+                        ${buildImageGallery(item, 8)}
+                    </div>` : ''}
+
+                    <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="toggleVote('${item.id}'); openDetailModal('${item.id}');"
+                            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${hasVoted
+                                ? 'bg-red-600 border-red-500 text-white'
+                                : 'bg-red-500/15 border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white'}">
+                            ${hasVoted ? 'Đã xác nhận gặp scam' : 'Xác nhận gặp scam (+1)'} (${item.votes || 0})
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="deleteReport('${item.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gray-800 hover:bg-red-600/20 text-gray-300 hover:text-red-400 transition">Xóa bài</button>
+                            <button type="button" onclick="closeDetailModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('reportModal').addEventListener('click', e => {
+            if (e.target.id === 'reportModal') closeReportModal();
+        });
+        document.getElementById('detailModal').addEventListener('click', e => {
+            if (e.target.id === 'detailModal') closeDetailModal();
+        });
+        document.getElementById('lightboxModal').addEventListener('click', e => {
+            if (e.target.id === 'lightboxModal') closeLightbox();
+        });
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        // Kéo thả & chọn file ảnh
+        const imageFileInput = document.getElementById('formImageFiles');
+        const dropZone = document.getElementById('dropZone');
+        imageFileInput.addEventListener('change', e => handleImageFiles(e.target.files));
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropZone.classList.add('border-cyan-400', 'bg-cyan-500/5');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropZone.classList.remove('border-cyan-400', 'bg-cyan-500/5');
+            });
+        });
+        dropZone.addEventListener('drop', e => {
+            if (e.dataTransfer && e.dataTransfer.files) {
+                handleImageFiles(e.dataTransfer.files);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderGameFilters();
+            updateStats();
+            renderTopScammers();
+            renderReports();
+        });
+    </script>
+</body>
+</html>
